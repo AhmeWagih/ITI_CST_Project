@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Dashboard - Manage users and campaigns on Crowdfund.">
+  <title>Admin Dashboard - Crowdfund</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="./index.html" class="navbar-brand">Crowdfund</a>
+      <ul class="navbar-nav">
+        <li><span class="admin-badge"><i class="fas fa-shield-alt"></i> Admin Panel</span></li>
+        <li><a href="#" onclick="logout()" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="admin-profile">
+          <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <div class="admin-info">
+            <p class="admin-name" id="admin-name">Admin</p>
+            <p class="admin-role">Administrator</p>
+          </div>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" class="sidebar-link active" data-tab="overview">
+          <i class="fas fa-chart-line"></i>
+          <span>Overview</span>
+        </a></li>
+        <li><a href="#" class="sidebar-link" data-tab="users">
+          <i class="fas fa-users"></i>
+          <span>Users</span>
+        </a></li>
+        <li><a href="#" class="sidebar-link" data-tab="campaigns">
+          <i class="fas fa-bullhorn"></i>
+          <span>Campaigns</span>
+        </a></li>
+        <li><a href="#" class="sidebar-link" data-tab="pledges">
+          <i class="fas fa-hand-holding-usd"></i>
+          <span>Pledges</span>
+        </a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <!-- Overview Tab -->
+      <div id="tab-overview" class="tab-content">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p class="page-subtitle">Welcome back! Here's what's happening with your platform.</p>
+          </div>
+          
+        </div>
+        <div class="stats-grid" id="stats-grid">
+          <!-- Stats loaded dynamically -->
+        </div>
+      </div>
+
+      <!-- Users Tab -->
+      <div id="tab-users" class="tab-content hidden">
+        <div class="page-header">
+          <div>
+            <h1>User Management</h1>
+            <p class="page-subtitle">Manage all registered users on the platform</p>
+          </div>
+          <div class="header-actions">
+            <div class="search-bar">
+              <i class="fas fa-search"></i>
+              <input type="text" id="user-search" class="search-input" placeholder="Search users...">
+            </div>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body">
+              <!-- Users loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Campaigns Tab -->
+      <div id="tab-campaigns" class="tab-content hidden">
+        <div class="page-header">
+          <div>
+            <h1>Campaign Moderation</h1>
+            <p class="page-subtitle">Review and manage all campaigns</p>
+          </div>
+          <div class="header-actions">
+            <div class="search-bar">
+              <i class="fas fa-search"></i>
+              <input type="text" id="campaign-search" class="search-input" placeholder="Search campaigns...">
+            </div>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Creator</th>
+                <th>Goal</th>
+                <th>Raised</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="campaigns-table-body">
+              <!-- Campaigns loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pledges Tab -->
+      <div id="tab-pledges" class="tab-content hidden">
+        <div class="page-header">
+          <div>
+            <h1>All Pledges</h1>
+            <p class="page-subtitle">View all financial transactions</p>
+          </div>
+          <div class="header-actions">
+            <div class="search-bar">
+              <i class="fas fa-search"></i>
+              <input type="text" id="pledge-search" class="search-input" placeholder="Search pledges...">
+            </div>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Campaign</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="pledges-table-body">
+              <!-- Pledges loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+
+</html>

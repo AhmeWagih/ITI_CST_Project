@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Crowdfund - A modern crowdfunding platform to bring your ideas to life. Create campaigns, support projects, and make a difference.">
+  <title>Crowdfund - Bring Your Ideas to Life</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="./index.html" class="navbar-brand">Crowdfund</a>
+      <ul class="navbar-nav" id="nav-auth">
+        <li><a href="./login.html" class="nav-link">Login</a></li>
+        <li><a href="./register.html" class="btn btn-primary">Sign Up</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content animate-fade-in">
+        <h1 class="hero-title">Bring Your <span>Ideas</span> to Life</h1>
+        <p class="hero-description">
+          Join thousands of creators and backers on the most innovative crowdfunding platform.
+          Launch your campaign or support projects that matter to you.
+        </p>
+        <div style="display: flex; gap: 1rem;">
+          <a href="./register.html" class="btn btn-primary">Start a Campaign</a>
+          <a href="#campaigns" class="btn btn-secondary">Explore Projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search & Filter Section -->
+  <section id="campaigns" style="padding: 4rem 0;">
+    <div class="container">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+        <h2>Discover Campaigns</h2>
+        <div class="search-bar">
+          <input type="text" id="search-input" class="search-input" placeholder="Search campaigns...">
+          <button class="btn btn-primary" onclick="searchCampaigns()">Search</button>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;">
+        <button class="btn btn-secondary category-btn active" data-category="">All</button>
+        <button class="btn btn-secondary category-btn" data-category="Technology">Technology</button>
+        <button class="btn btn-secondary category-btn" data-category="Education">Education</button>
+        <button class="btn btn-secondary category-btn" data-category="Creative">Creative</button>
+        <button class="btn btn-secondary category-btn" data-category="Community">Community</button>
+        <button class="btn btn-secondary category-btn" data-category="Health">Health</button>
+      </div>
+
+      <!-- Campaigns Grid -->
+      <div id="campaigns-grid" class="campaign-grid">
+        <!-- Campaigns will be loaded here -->
+        <p class="text-center" style="grid-column: 1/-1; color: var(--text-muted);">Loading campaigns...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: var(--bg-secondary); padding: 3rem 0; border-top: 1px solid var(--border-color);">
+    <div class="container text-center">
+      <p class="navbar-brand" style="margin-bottom: 1rem;">Crowdfund</p>
+      <p style="color: var(--text-muted);">© 2026 Crowdfund. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/home.js"></script>
+</body>
+
+</html>

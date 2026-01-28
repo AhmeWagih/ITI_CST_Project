@@ -1,0 +1,84 @@
+.campaign-detail {
+  padding-top: 100px;
+  padding-bottom: 4rem;
+}
+
+.campaign-hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 900px) {
+  .campaign-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campaign-main-image {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  max-height: 450px;
+  object-fit: cover;
+}
+
+.campaign-meta {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.meta-item {
+  text-align: center;
+}
+
+.meta-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+}
+
+.meta-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.pledge-card {
+  position: sticky;
+  top: 100px;
+}
+
+.pledge-amounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.pledge-amount-btn {
+  padding: 0.75rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.pledge-amount-btn:hover,
+.pledge-amount-btn.selected {
+  border-color: var(--accent-primary);
+  background: rgba(108, 92, 231, 0.1);
+}
+
+.backers-list {
+  margin-top: 2rem;
+}
+
+.backer-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+}

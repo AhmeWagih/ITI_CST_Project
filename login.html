@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to Crowdfund - Access your account to manage campaigns and pledges.">
+  <title>Login - Crowdfund</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/login.css">
+</head>
+
+<body>
+  <div class="auth-container">
+    <div class="card auth-card glass animate-fade-in">
+      <div class="auth-header">
+        <a href="./index.html" class="navbar-brand">Crowdfund</a>
+        <h1>Welcome Back</h1>
+        <p style="color: var(--text-secondary);">Sign in to continue to your account</p>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="Enter Your Email" required>
+          <p class="form-error hidden" id="email-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="Enter Your Password" required>
+          <p class="form-error hidden" id="password-error"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Don't have an account? <a href="./register.html">Sign up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/login.js"></script>
+</body>
+
+</html>

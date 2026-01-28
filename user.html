@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="User Dashboard - Manage your campaigns and pledges on Crowdfund.">
+  <title>My Dashboard - Crowdfund</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="./index.html" class="navbar-brand">Crowdfund</a>
+      <ul class="navbar-nav" id="nav-auth">
+        <li><a href="./index.html" class="nav-link"><i class="fas fa-compass"></i> Browse</a></li>
+        <li><a href="#" onclick="logout()" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="user-profile">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="user-info">
+            <p class="welcome-text">Welcome back,</p>
+            <p class="user-name" id="user-name">User</p>
+          </div>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" class="sidebar-link active" data-tab="overview">
+          <i class="fas fa-chart-pie"></i>
+          <span>Overview</span>
+        </a></li>
+        <li><a href="#" class="sidebar-link" data-tab="campaigns">
+          <i class="fas fa-bullhorn"></i>
+          <span>My Campaigns</span>
+        </a></li>
+        <li><a href="#" class="sidebar-link" data-tab="pledges">
+          <i class="fas fa-hand-holding-usd"></i>
+          <span>My Pledges</span>
+        </a></li>
+        <li><a href="#" class="sidebar-link" data-tab="create">
+          <i class="fas fa-plus-circle"></i>
+          <span>Create Campaign</span>
+        </a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <!-- Overview Tab -->
+      <div id="tab-overview" class="tab-content">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p class="page-subtitle">Track your campaigns and contributions</p>
+          </div>
+          
+        </div>
+        <div class="stats-grid" id="user-stats-grid">
+          <!-- Stats loaded dynamically -->
+        </div>
+      </div>
+
+      <!-- My Campaigns Tab -->
+      <div id="tab-campaigns" class="tab-content hidden">
+        <div class="page-header">
+          <div>
+            <h1>My Campaigns</h1>
+            <p class="page-subtitle">Manage and track your fundraising campaigns</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" onclick="document.querySelector('[data-tab=create]').click()">
+              <i class="fas fa-plus"></i> New Campaign
+            </button>
+          </div>
+        </div>
+        <div id="my-campaigns-grid" class="campaign-grid">
+          <!-- Campaigns loaded dynamically -->
+        </div>
+      </div>
+
+      <!-- My Pledges Tab -->
+      <div id="tab-pledges" class="tab-content hidden">
+        <div class="page-header">
+          <div>
+            <h1>My Pledges</h1>
+            <p class="page-subtitle">View all your contributions to campaigns</p>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Campaign</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="pledges-table-body">
+              <!-- Pledges loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Create Campaign Tab -->
+      <div id="tab-create" class="tab-content hidden">
+        <div class="page-header">
+          <div>
+            <h1>Create New Campaign</h1>
+            <p class="page-subtitle">Start a new fundraising campaign</p>
+          </div>
+        </div>
+        <div class="card form-card">
+          <form id="create-campaign-form">
+            <div class="form-group">
+              <label class="form-label" for="title">
+                <i class="fas fa-heading"></i> Campaign Title *
+              </label>
+              <input type="text" id="title" class="form-input" placeholder="Enter campaign title" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="description">
+                <i class="fas fa-align-left"></i> Description *
+              </label>
+              <textarea id="description" class="form-textarea" placeholder="Describe your campaign in detail..."
+                required></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="goal">
+                  <i class="fas fa-dollar-sign"></i> Funding Goal ($) *
+                </label>
+                <input type="number" id="goal" class="form-input" placeholder="5000" min="100" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="deadline">
+                  <i class="fas fa-calendar-alt"></i> Deadline *
+                </label>
+                <input type="date" id="deadline" class="form-input" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="category">
+                <i class="fas fa-tag"></i> Category *
+              </label>
+              <select id="category" class="form-select" required>
+                <option value="">Select a category</option>
+                <option value="Technology">Technology</option>
+                <option value="Education">Education</option>
+                <option value="Creative">Creative</option>
+                <option value="Community">Community</option>
+                <option value="Health">Health</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="image">
+                <i class="fas fa-image"></i> Campaign Image
+              </label>
+              <div class="file-upload-wrapper">
+                <input type="file" id="image" class="form-input file-input" accept="image/*">
+                <label for="image" class="file-upload-label">
+                  <i class="fas fa-upload"></i> Choose Image
+                </label>
+              </div>
+              <p class="form-hint">Image will be stored as Base64. Recommended: 1200x600px</p>
+            </div>
+
+            <div id="image-preview" class="image-preview" style="display: none;">
+              <img id="preview-img" alt="Preview">
+              <button type="button" class="remove-image-btn" onclick="removeImagePreview()">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit">
+              <i class="fas fa-rocket"></i> Create Campaign
+            </button>
+            <p class="form-note">
+              <i class="fas fa-info-circle"></i> Your campaign will be reviewed by admins before it goes live.
+            </p>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/user.js"></script>
+</body>
+
+</html>

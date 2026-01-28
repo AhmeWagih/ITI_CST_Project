@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View campaign details and support this project on Crowdfund.">
+  <title>Campaign Details - Crowdfund</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/campaign.css">
+
+
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="./index.html" class="navbar-brand">Crowdfund</a>
+      <ul class="navbar-nav" id="nav-auth">
+        <li><a href="./login.html" class="nav-link">Login</a></li>
+        <li><a href="./register.html" class="btn btn-primary">Sign Up</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="campaign-detail">
+    <div class="container">
+      <div id="campaign-content">
+        <p class="text-center" style="color: var(--text-muted);">Loading campaign...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pledge Modal -->
+  <div class="modal-overlay" id="pledge-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Confirm Your Pledge</h3>
+        <button class="modal-close" onclick="closePledgeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 1rem;">You are about to pledge <strong id="pledge-confirm-amount">$0</strong> to this
+          campaign.</p>
+        <p style="color: var(--text-secondary); font-size: 0.875rem;">This is a mock payment. No real transaction will
+          occur.</p>
+      </div>
+      <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+        <button class="btn btn-secondary" style="flex: 1;" onclick="closePledgeModal()">Cancel</button>
+        <button class="btn btn-primary" style="flex: 1;" onclick="confirmPledge()">Confirm Pledge</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/campaign.js"></script>
+</body>
+
+</html>

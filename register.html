@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for Crowdfund - Create an account to start or support campaigns.">
+  <title>Sign Up - Crowdfund</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/register.css">
+</head>
+
+<body>
+  <div class="auth-container">
+    <div class="card auth-card glass animate-fade-in">
+      <div class="auth-header">
+        <a href="./index.html" class="navbar-brand">Crowdfund</a>
+        <h1>Create Account</h1>
+        <p style="color: var(--text-secondary);">Join our community of creators and backers</p>
+      </div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label class="form-label" for="name">Full Name</label>
+          <input type="text" id="name" class="form-input" placeholder="Your Name" required>
+          <p class="form-error hidden" id="name-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="you@example.com" required>
+          <p class="form-error hidden" id="email-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="Your Password" required>
+          <p class="form-error hidden" id="password-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirm-password">Confirm Password</label>
+          <input type="password" id="confirm-password" class="form-input" placeholder="Re-Write Your Password" required>
+          <p class="form-error hidden" id="confirm-password-error"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Already have an account? <a href="./login.html">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/register.js"></script>
+</body>
+
+</html>
